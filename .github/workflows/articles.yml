@@ -1,0 +1,43 @@
+name: Test article publishing
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "bin/**"
+      - "_posts/**"
+      - "writing/**"
+      - "_plugins/external-posts.rb"
+      - "_includes/editorial-*.liquid"
+      - "package*.json"
+      - ".github/workflows/articles.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3.6"
+          bundler-cache: true
+      - name: Check conversion and simulated publishing
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium --only-shell
+          npm test
+      - name: Check the site with a local interactive article
+        run: |
+          npm run article -- preview bin/articles/example.html --slug test-article-fixture
+          mkdir -p _posts
+          cp .publishing/test-article-fixture/preview/site/_posts/*.html _posts/
+          JEKYLL_ENV=production bundle exec jekyll build
+          python3 bin/check-editorial-build.py

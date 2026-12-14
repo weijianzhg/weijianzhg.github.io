@@ -10,3 +10,4 @@ _site
 node_modules/
 vendor
 _jupyter/
+.publishing/

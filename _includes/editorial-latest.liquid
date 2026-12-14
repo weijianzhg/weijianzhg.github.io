@@ -1,0 +1,23 @@
+{%- assign featured = site.data.start_here | map: 'url' -%}
+{%- assign seen = '|' -%}
+{%- assign count = 0 -%}
+{%- for post in site.posts -%}
+  {%- unless post.native or post.external_source == 'notesfromzero.substack.com' -%}
+    {%- continue -%}
+  {%- endunless -%}
+  {%- assign href = post.redirect | default: post.url -%}
+  {%- assign protocol = href | slice: 0, 8 -%}
+  {%- unless post.native or protocol == 'https://' -%}
+    {%- continue -%}
+  {%- endunless -%}
+  {%- assign key = href | prepend: '|' | append: '|' -%}
+  {%- if featured contains href or seen contains key -%}
+    {%- continue -%}
+  {%- endif -%}
+  {% include editorial-post-row.liquid post=post %}
+  {%- assign seen = seen | append: href | append: '|' -%}
+  {%- assign count = count | plus: 1 -%}
+  {%- if count == 5 -%}
+    {%- break -%}
+  {%- endif -%}
+{%- endfor -%}

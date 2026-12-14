@@ -1,12 +1,24 @@
 {%- assign post = include.post -%}
 {%- assign source = site.external_sources | where: 'name', post.external_source | first -%}
-<a class="latest-post" href="{{ post.redirect | escape }}" target="_blank" rel="noreferrer">
+<a
+  class="latest-post"
+  href="{{ post.redirect | default: post.url | escape }}"
+  {% if post.redirect %}
+    target="_blank" rel="noreferrer"
+  {% endif %}
+>
   <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%e %b %Y' }}</time>
   <span>
     <h4>{{ post.title | escape }}</h4>
-    {%- if include.source and source.title -%}
+    {%- if include.source and post.native %}
+      <span class="post-source">weijian.ai</span>
+    {%- elsif include.source and source.title -%}
       <span class="post-source">{{ source.title }}</span>
     {%- endif %}
   </span>
-  {% include editorial-arrow.liquid %}
+  {% if post.redirect -%}
+    {%- include editorial-arrow.liquid -%}
+  {%- else -%}
+    <span aria-hidden="true">→</span>
+  {%- endif %}
 </a>
