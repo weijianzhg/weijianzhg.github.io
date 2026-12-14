@@ -8,7 +8,7 @@ url: https://weijian.ai
 baseurl: ""
 google_site_verification: kp4P4tJw65b8X5XCYGJE0i_FTq13wO6HlEv8-CAtQpg
 
-# Writing archive. Posts come from these feeds; see _plugins/external-posts.rb and _cache/.
+# Writing archive. Native HTML in _posts plus these feeds; see _plugins/external-posts.rb and _cache/.
 permalink: /writing/:year/:title/
 external_sources:
   - name: notesfromzero.substack.com

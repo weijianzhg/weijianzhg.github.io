@@ -8,6 +8,8 @@ module ExternalPosts
     priority :high
 
     def generate(site)
+      # Each native article takes precedence over its syndicated feed entry.
+      originals = site.posts.docs.select { |post| post.data['native'] }
       if site.config['external_sources'] != nil
         site.config['external_sources'].each do |src|
           p "Fetching external posts from #{src['name']}:"
@@ -30,6 +32,11 @@ module ExternalPosts
 
           feed = Feedjira.parse(xml)
           feed.entries.each do |e|
+            next if originals.any? do |post|
+              post.data['substack_url'] == e.url ||
+                (post.data['publication'] == src['name'] && post.data['title'].strip == e.title.strip)
+            end
+
             p "...fetching #{e.url}"
             slug = e.title.downcase.strip.gsub(' ', '-').gsub(/[^\w-]/, '')
             path = site.in_source_dir("_posts/#{slug}.md")

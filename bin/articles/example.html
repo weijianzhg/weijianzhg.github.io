@@ -1,0 +1,21 @@
+<article>
+  <h1>How much of a day is one hour?</h1>
+  <p>Move the slider to compare a <strong>single hour</strong> with a longer stretch of time.</p>
+  <figure>
+    <svg viewBox="0 0 600 94" role="img" aria-label="One hour is about four percent of a day">
+      <rect width="600" height="94" fill="#f6f6f4" rx="12" />
+      <rect x="24" y="20" width="552" height="18" fill="#dadad8" rx="4" />
+      <rect id="bar" x="24" y="20" width="23" height="18" fill="#007060" rx="4" />
+      <text id="value" x="24" y="70" fill="#17202b" font-size="20">1 / 24 hours</text>
+    </svg>
+    <label data-site-only>Hours <input type="range" value="1" min="1" max="24" /></label>
+    <figcaption>A complete bar represents one day.</figcaption>
+  </figure>
+  <script>
+    document.querySelector("input").oninput = (event) => {
+      const hours = event.target.value;
+      document.querySelector("#bar").setAttribute("width", hours * 23);
+      document.querySelector("#value").textContent = hours + " / 24 hours";
+    };
+  </script>
+</article>

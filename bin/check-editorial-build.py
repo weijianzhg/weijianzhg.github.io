@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Check the generated homepage, feed entries, assets and preserved URLs before publishing."""
+import json
 import re
+from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -114,15 +116,33 @@ def main():
         if href.startswith("/"):
             assert (BUILD / href.lstrip("/")).is_file(), f"Missing font: {href}"
     entries = ET.parse(ROOT / "_cache/notesfromzero.substack.com_feed.xml").findall("./channel/item")
-    entries.sort(key=lambda item: parsedate_to_datetime(item.findtext("pubDate")), reverse=True)
-    expected = []
-    seen = set()
+    originals = []
+    candidates = []
+    for source in sorted((ROOT / "_posts").glob("*.html"), reverse=True):
+        # The importer writes a single JSON object as YAML front matter.
+        _, header, body = source.read_text().split("---\n", 2)
+        post = json.loads(header)
+        originals.append(post)
+        url = post["permalink"]
+        output = BUILD / url.lstrip("/") / "index.html"
+        assert output.read_text() == body, f"Article HTML changed during rendering: {url}"
+        assert f'rel="canonical" href="https://weijian.ai{url}"' in body
+        date = datetime.fromisoformat(post["date"]).replace(tzinfo=timezone.utc)
+        candidates.append((date, url, post["title"]))
     for item in entries:
-        url = item.findtext("link")
-        if url not in FEATURED and url not in seen:
-            expected.append((url, item.findtext("title")))
+        url, title = item.findtext("link"), item.findtext("title")
+        if any(post.get("substack_url") == url or (
+            post["publication"] == "notesfromzero.substack.com" and post["title"].strip() == title.strip()
+        ) for post in originals):
+            continue
+        candidates.append((parsedate_to_datetime(item.findtext("pubDate")), url, title))
+    expected = []
+    seen = set(FEATURED)
+    for _, url, title in sorted(candidates, key=lambda row: row[0], reverse=True):
+        if url not in seen:
+            expected.append((url, title))
             seen.add(url)
-    assert list(zip(page.latest, page.latest_titles)) == expected[:LATEST_COUNT], "Latest list must match the refreshed feed"
+    assert list(zip(page.latest, page.latest_titles)) == expected[:LATEST_COUNT], "Check latest native and feed posts"
     for path in ["building/index.html", "writing/index.html", "lattice-graph.html"]:
         assert (BUILD / path).is_file(), f"Preserve existing URL: {path}"
     assert (BUILD / "CNAME").read_text().strip() == "weijian.ai"

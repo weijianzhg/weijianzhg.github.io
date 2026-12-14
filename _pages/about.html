@@ -37,14 +37,7 @@ description: "Weijian Zhang builds AI for finance and writes about what he learn
             <h3 class="list-label">Start here</h3>
             {% include editorial-start-here.liquid heading="h4" %}
             <h3 class="list-label">Latest</h3>
-            <div class="latest-posts">
-              {% assign latest_posts = site.posts | where: "external_source", "notesfromzero.substack.com" | sort: "date" | reverse %} {% assign
-              featured_urls = site.data.start_here | map: "url" | join: "|" | prepend: "|" | append: "|" %} {% assign latest_count = 0 %} {% assign
-              seen_urls = "|" %} {% for post in latest_posts %} {% assign url_protocol = post.redirect | slice: 0, 8 %} {% assign url_key =
-              post.redirect | prepend: "|" | append: "|" %} {% if latest_count < 5 and url_protocol == "https://" %} {% unless featured_urls contains
-              url_key or seen_urls contains url_key %} {% include editorial-post-row.liquid post=post %} {% assign latest_count = latest_count | plus:
-              1 %} {% assign seen_urls = seen_urls | append: post.redirect | append: "|" %} {% endunless %} {% endif %} {% endfor %}
-            </div>
+            <div class="latest-posts">{% include editorial-latest.liquid %}</div>
           </section>
           <section class="home-section" id="follow" aria-labelledby="follow-heading">
             <div class="section-heading">

@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - "assets/**"
+      - "writing/**"
       - "_cache/**"
       - "bin/**"
       - "CNAME"
