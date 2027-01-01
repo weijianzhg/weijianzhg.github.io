@@ -486,7 +486,7 @@ a {
 }
 .work-item {
   display: grid;
-  grid-template-columns: 40px minmax(0, 1fr) 170px;
+  grid-template-columns: minmax(0, 1fr) 170px;
   gap: 22px;
   padding: 30px 0;
   border-bottom: 1px solid var(--border);
@@ -530,7 +530,7 @@ a {
     gap: 30px;
   }
   .work-item {
-    grid-template-columns: 30px minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 @media (max-width: 640px) {
@@ -550,7 +550,7 @@ a {
   .work-item {
     gap: 12px;
     padding: 25px 0;
-    grid-template-columns: 24px minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
   }
   .work-item h3 {
     font-size: 18px;
@@ -728,7 +728,7 @@ a {
     font-size: 17px;
   }
 }
-/* The smallest phones (320–375px): keep the name and all three header links on one line. */
+/* Reduce side margins for the smallest phones. */
 @media (max-width: 374px) {
   .page-wrap {
     padding: 0 18px;
@@ -917,4 +917,99 @@ a {
 .site-footer nav {
   flex-wrap: wrap;
   row-gap: 8px;
+}
+
+/* Flagship projects and professional profile. */
+.flagship-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.flagship {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.flagship h3 {
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+.flagship h3 a:hover {
+  color: var(--primary);
+}
+.flagship p,
+.profile-section p {
+  color: var(--muted);
+  line-height: 1.65;
+}
+.flagship .flagship-tagline {
+  color: var(--foreground);
+  font-size: 19px;
+  line-height: 1.4;
+}
+.project-proof {
+  margin-top: 10px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+.project-proof h4 {
+  color: var(--foreground);
+  font-size: 15px;
+  font-weight: 500;
+  margin: 0 0 8px;
+}
+.project-proof p {
+  font-size: 15px;
+}
+.project-proof a,
+.profile-section p:not(.work-links) a {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-decoration-color: var(--primary);
+  text-underline-offset: 3px;
+}
+.flagship .work-links {
+  margin-top: auto;
+}
+.profile-section {
+  max-width: 740px;
+}
+.profile-section p + p {
+  margin-top: 16px;
+}
+.site-header nav {
+  flex-wrap: wrap;
+  row-gap: 0;
+}
+.site-header nav a {
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  .flagship-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .flagship {
+    padding: 22px;
+  }
+}
+@media (max-width: 600px) {
+  .site-header {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 4px;
+    min-height: 0;
+    padding: 20px 0 10px;
+  }
+  .site-header nav {
+    column-gap: 22px;
+  }
+  .site-header nav a {
+    padding: 10px 0;
+  }
 }
