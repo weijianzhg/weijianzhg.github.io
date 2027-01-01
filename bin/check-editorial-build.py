@@ -39,6 +39,11 @@ class Homepage(HTMLParser):
         self.in_latest = False
         self.in_title = False
         self.text = []
+        self.json_ld = []
+        self.in_json_ld = False
+        self.meta = {}
+        self.title = ""
+        self.in_page_title = False
         self.canonical = None
         self.images = []
         self.og_image = None
@@ -46,7 +51,16 @@ class Homepage(HTMLParser):
     def handle_starttag(self, tag, attributes):
         attrs = dict(attributes)
         self.h1 += tag == "h1"
-        self.scripts += tag == "script"
+        self.in_json_ld = tag == "script" and attrs.get("type") == "application/ld+json" or self.in_json_ld
+        if tag == "script":
+            if self.in_json_ld:
+                self.json_ld.append("")
+            else:
+                self.scripts += 1
+        if tag == "title":
+            self.in_page_title = True
+        if tag == "meta":
+            self.meta[attrs.get("name", attrs.get("property"))] = attrs.get("content", "")
         if "id" in attrs:
             self.ids.add(attrs["id"])
         if tag == "a":
@@ -72,12 +86,20 @@ class Homepage(HTMLParser):
             assert "noindex" not in attrs.get("content", "")
 
     def handle_endtag(self, tag):
+        if tag == "script":
+            self.in_json_ld = False
+        if tag == "title":
+            self.in_page_title = False
         if tag == "h4":
             self.in_title = False
         if tag == "a":
             self.in_latest = False
 
     def handle_data(self, data):
+        if self.in_json_ld:
+            self.json_ld[-1] += data
+        if self.in_page_title:
+            self.title += data
         self.text.append(data)
         if self.in_title:
             self.latest_titles[-1] += data
@@ -102,7 +124,9 @@ def main():
     assert FOLLOW <= set(page.links), "Keep the subscribe link and every place to follow"
     assert "work" not in page.ids and "work-heading" not in page.ids, "Keep project details on the work page"
     assert "Run the Thesis" in text, "Include the market-insights publication"
-    assert "/building/" in page.links, "Keep navigation to the work page"
+    assert {"/building/", "/about/"} <= set(page.links), "Keep navigation to work and about"
+    assert "Marex" in text and "PhD in applied mathematics" in text
+    assert any(node["@type"] == "Person" for node in json.loads(page.json_ld[0])["@graph"])
     for image in page.images:
         assert image.get("alt"), "Images need alt text"
         sources = [image["src"]] + [part.split()[0] for part in image.get("srcset", "").split(",") if part.strip()]
@@ -151,10 +175,40 @@ def main():
             expected.append((url, title))
             seen.add(url)
     assert list(zip(page.latest, page.latest_titles)) == expected[:LATEST_COUNT], "Check latest native and feed posts"
-    for path in ["building/index.html", "writing/index.html", "lattice-graph.html"]:
+    # Verify the rendered professional pages, metadata and crawlable project paths.
+    profile_pages = {}
+    for path, url in [("index.html", "/"), ("building/index.html", "/building/"),
+                      ("writing/index.html", "/writing/"), ("about/index.html", "/about/")]:
+        parsed = Homepage()
+        parsed.feed((BUILD / path).read_text())
+        profile_pages[url] = parsed
+        assert parsed.h1 == 1 and parsed.scripts == 0, f"Static main heading: {url}"
+        assert parsed.canonical == "https://weijian.ai" + url, (url, parsed.canonical)
+        assert parsed.title and parsed.meta.get("description")
+        for key in ("twitter:title", "twitter:description", "twitter:image", "og:title", "og:description", "og:url"):
+            assert parsed.meta.get(key), f"Missing {key}: {url}"
+        assert "/about/" in parsed.links, f"Missing About navigation: {url}"
+    assert len({p.title for p in profile_pages.values()}) == len(profile_pages)
+    assert len({p.meta["description"] for p in profile_pages.values()}) == len(profile_pages)
+    work = profile_pages["/building/"]
+    assert {"open-source", "other-projects"} <= work.ids
+    assert {
+        "https://github.com/weijianzhg/edgeforager",
+        "https://github.com/weijianzhg/edgeforager/blob/main/CONTRIBUTING.md",
+        "https://github.com/tunedtensor/TT",
+        "https://github.com/tunedtensor/TT/blob/main/CONTRIBUTING.md",
+        "https://huggingface.co/tunedtensor/email-triage-v1-gguf",
+    } <= set(work.links)
+    assert "https://runthethesis.substack.com/" in profile_pages["/writing/"].links
+    about_schema = [json.loads(block) for block in profile_pages["/about/"].json_ld]
+    assert any(block.get("@type") == "ProfilePage" and
+               block["mainEntity"]["@id"] == "https://weijian.ai/#person" for block in about_schema)
+    sitemap = ET.parse(BUILD / "sitemap.xml")
+    assert "https://weijian.ai/about/" in {loc.text for loc in sitemap.findall(".//{*}loc")}
+    for path in ["building/index.html", "writing/index.html", "about/index.html", "lattice-graph.html"]:
         assert (BUILD / path).is_file(), f"Preserve existing URL: {path}"
     assert (BUILD / "CNAME").read_text().strip() == "weijian.ai"
-    print("Static homepage verified: current feed, featured essays, follow links, images, fonts, archive URLs and domain.")
+    print("Editorial pages verified: current feed, project links, profile, metadata, structured data, sitemap, assets and domain.")
 
 
 if __name__ == "__main__":

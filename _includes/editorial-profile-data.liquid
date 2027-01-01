@@ -1,0 +1,37 @@
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://weijian.ai/#person",
+        "name": "Weijian Zhang",
+        "url": "https://weijian.ai/about/",
+        "jobTitle": "AI engineering manager",
+        "worksFor": { "@type": "Organization", "name": "Marex" },
+        "knowsAbout": ["Artificial intelligence", "Financial services", "Applied mathematics", "Machine learning"],
+        "sameAs": ["https://github.com/weijianzhg", "https://www.linkedin.com/in/weijianzhg", "https://x.com/Weijian"]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://weijian.ai/#website",
+        "url": "https://weijian.ai/",
+        "name": "Weijian Zhang",
+        "publisher": { "@id": "https://weijian.ai/#person" }
+      }
+    ]
+  }
+</script>
+{% if page.url == '/about/' %}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfilePage",
+      "@id": "https://weijian.ai/about/#profile",
+      "url": "https://weijian.ai/about/",
+      "name": "About Weijian Zhang",
+      "mainEntity": { "@id": "https://weijian.ai/#person" },
+      "isPartOf": { "@id": "https://weijian.ai/#website" }
+    }
+  </script>
+{% endif %}

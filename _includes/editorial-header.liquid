@@ -18,6 +18,13 @@
         >Work</a
       >
     {%- endif -%}
+    <a
+      href="/about/"
+      {% if page.url == '/about/' %}
+        aria-current="page"
+      {% endif %}
+      >About</a
+    >
     <a href="https://notesfromzero.substack.com/subscribe" target="_blank" rel="noreferrer">Subscribe {% include editorial-arrow.liquid %}</a>
   </nav>
 </header>

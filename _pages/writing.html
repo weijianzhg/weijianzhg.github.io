@@ -2,7 +2,8 @@
 layout: editorial
 permalink: /writing/
 title: Writing
-description: Notes on building AI systems, and on mental models for making decisions.
+seo_title: Writing on AI, markets and mental models | Weijian Zhang
+description: Read Weijian Zhang’s essays on building AI systems, markets and investing, and mental models for decision-making.
 pagination:
   enabled: true
   collection: posts
@@ -13,15 +14,15 @@ pagination:
 ---
 
 <header class="page-intro">
-  <p class="eyebrow"><span class="accent-dot"></span> Notes from Zero · Latticework of Models</p>
+  <p class="eyebrow"><span class="accent-dot"></span> Technology · Markets · Mental models</p>
   <h1>Writing</h1>
-  <p>Notes on building AI systems, and on mental models for making decisions.</p>
+  <p>I write about building AI systems, markets and investing, and mental models for making decisions.</p>
   <p class="work-links">
     <a href="https://notesfromzero.substack.com/subscribe" target="_blank" rel="noreferrer"
       >Subscribe to Notes from Zero {% include editorial-arrow.liquid %}</a
     ><a href="https://latticeworkofmodels.substack.com/subscribe" target="_blank" rel="noreferrer"
       >Subscribe to Latticework of Models {% include editorial-arrow.liquid %}</a
-    >
+    ><a href="https://runthethesis.substack.com/">Read Run the Thesis {% include editorial-arrow.liquid %}</a>
   </p>
 </header>
 
@@ -34,7 +35,7 @@ pagination:
 
 <section class="page-section" aria-labelledby="all-writing">
   <div class="section-heading">
-    <h2 id="all-writing">All writing</h2>
+    <h2 id="all-writing">Essay archive</h2>
     {% if paginator.total_pages > 1 %}<span class="eyebrow">Page {{ paginator.page }} of {{ paginator.total_pages }}</span>{% endif %}
   </div>
   <div class="latest-posts">{% for post in paginator.posts %} {% include editorial-post-row.liquid post=post source=true %} {% endfor %}</div>
