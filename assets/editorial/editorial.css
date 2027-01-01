@@ -820,12 +820,14 @@ a {
   color: var(--primary);
 }
 .channel-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 20px;
 }
 .channel {
   display: block;
+  flex: 1 1 calc((100% - 40px) / 3);
+  min-width: 0;
   padding: 22px 22px 24px;
   border: 1px solid var(--border);
   border-radius: 8px;
@@ -865,8 +867,8 @@ a {
   border-bottom: 0;
 }
 @media (max-width: 900px) {
-  .channel-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .channel {
+    flex-basis: calc((100% - 20px) / 2);
   }
 }
 @media (max-width: 640px) {
@@ -893,8 +895,10 @@ a {
     margin-top: 36px;
   }
   .channel-grid {
-    grid-template-columns: minmax(0, 1fr);
     gap: 14px;
+  }
+  .channel {
+    flex-basis: 100%;
   }
 }
 
