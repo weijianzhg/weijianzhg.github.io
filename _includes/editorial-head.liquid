@@ -6,6 +6,11 @@
   {%- assign page_title = page.title | append: ' | Weijian Zhang' -%}
 {%- endif -%}
 {%- assign page_description = page.description | default: site.description | strip_newlines | strip -%}
+{%- if page.seo_title and paginator.page > 1 -%}
+  {%- assign page_title = page.seo_title | append: ' — Page ' | append: paginator.page -%}
+  {%- assign page_description = page_description | append: ' Page ' | append: paginator.page | append: '.' -%}
+{%- endif -%}
+{%- assign canonical_path = page.url | replace: '/index.html', '/' -%}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b0d10">
@@ -13,11 +18,11 @@
 <title>{{ page_title | escape }}</title>
 <meta name="author" content="Weijian Zhang">
 <meta name="description" content="{{ page_description | escape }}">
-<link rel="canonical" href="{{ page.url | absolute_url }}">
+<link rel="canonical" href="{{ canonical_path | absolute_url }}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{{ page_title | escape }}">
 <meta property="og:description" content="{{ page_description | escape }}">
-<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:url" content="{{ canonical_path | absolute_url }}">
 <meta property="og:site_name" content="Weijian Zhang">
 <meta property="og:image" content="{{ '/assets/editorial/og.png' | absolute_url }}">
 <meta property="og:image:width" content="1200">
