@@ -19,6 +19,7 @@ FOLLOW = {
     "https://notesfromzero.substack.com/subscribe",
     "https://notesfromzero.substack.com",
     "https://latticeworkofmodels.substack.com",
+    "https://runthethesis.substack.com/",
     "https://x.com/Weijian",
     "https://www.linkedin.com/in/weijianzhg",
 }
@@ -91,10 +92,17 @@ def main():
     assert set(page.featured) == FEATURED and len(page.featured) == len(FEATURED), "Keep the highlighted essays"
     assert len(page.latest) == LATEST_COUNT and len(set(page.latest)) == LATEST_COUNT
     assert not set(page.latest) & FEATURED, "Latest writing must not repeat the highlights"
-    text = " ".join(page.text)
-    assert "I build AI for finance" in text and "Hedge Layer" in text
+    text = " ".join(" ".join(page.text).split())
+    assert "I build AI for financial services" in text
+    assert "EdgeForager" in text and "TT" in text, "Mention the open-source projects"
+    assert {
+        "https://github.com/weijianzhg/edgeforager",
+        "https://github.com/tunedtensor/TT",
+    } <= set(page.links), "Keep the open-source project links"
     assert FOLLOW <= set(page.links), "Keep the subscribe link and every place to follow"
-    assert len(page.images) == 1, "The homepage shows one project"
+    assert "work" not in page.ids and "work-heading" not in page.ids, "Keep project details on the work page"
+    assert "Run the Thesis" in text, "Include the market-insights publication"
+    assert "/building/" in page.links, "Keep navigation to the work page"
     for image in page.images:
         assert image.get("alt"), "Images need alt text"
         sources = [image["src"]] + [part.split()[0] for part in image.get("srcset", "").split(",") if part.strip()]
