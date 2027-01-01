@@ -183,7 +183,7 @@ def main():
         parsed.feed((BUILD / path).read_text())
         profile_pages[url] = parsed
         assert parsed.h1 == 1 and parsed.scripts == 0, f"Static main heading: {url}"
-        assert parsed.canonical == "https://weijian.ai" + url
+        assert parsed.canonical == "https://weijian.ai" + url, (url, parsed.canonical)
         assert parsed.title and parsed.meta.get("description")
         for key in ("twitter:title", "twitter:description", "twitter:image", "og:title", "og:description", "og:url"):
             assert parsed.meta.get(key), f"Missing {key}: {url}"
