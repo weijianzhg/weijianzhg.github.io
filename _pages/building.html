@@ -2,47 +2,89 @@
 layout: editorial
 permalink: /building/
 title: Work
-description: Hedge Layer, a research desk for traders who work alone, and other projects by Weijian Zhang.
+seo_title: Open-source AI projects | Weijian Zhang
+description: Explore EdgeForager, TT, and other AI projects by Weijian Zhang, with demos, benchmarks, code and ways to contribute.
 ---
 
 <header class="page-intro">
   <p class="eyebrow"><span class="accent-dot"></span> Work</p>
   <h1>What I’m building.</h1>
-  <p>Hedge Layer is my main project. Below it are smaller products and experiments, most with code or a write-up.</p>
+  <p>Outside my work in financial services, I build open-source tools for market research, model training and evaluation.</p>
 </header>
 
-<section class="page-section" aria-labelledby="main-project">
-  <div class="section-heading"><h2 id="main-project">Main project</h2></div>
-  <div class="project-cards">{% include editorial-project.liquid project=site.data.projects.first full=true %}</div>
+<section class="page-section" aria-labelledby="open-source">
+  <div class="section-heading"><h2 id="open-source">Open-source projects</h2></div>
+  <div class="flagship-grid">
+    <article class="flagship">
+      <h3><a href="https://github.com/weijianzhg/edgeforager">EdgeForager {% include editorial-arrow.liquid %}</a></h3>
+      <p class="flagship-tagline">Autonomous market research you can verify.</p>
+      <p>Monitor markets, investigate moves and review evidence with separate collection, analysis and verification agents. It never places trades.</p>
+      <div class="project-proof">
+        <h4>Try the offline demo</h4>
+        <p>Replay 22 simulated markets with recorded AI explanations, without a model, internet connection or account.</p>
+      </div>
+      <p class="work-links">
+        <a href="https://github.com/weijianzhg/edgeforager">GitHub {% include editorial-arrow.liquid %}</a
+        ><a href="https://github.com/weijianzhg/edgeforager#try-the-offline-demo">Demo {% include editorial-arrow.liquid %}</a
+        ><a href="https://github.com/weijianzhg/edgeforager/blob/main/CONTRIBUTING.md">Contribute {% include editorial-arrow.liquid %}</a
+        ><a href="https://github.com/weijianzhg/edgeforager/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22"
+          >Good first issues {% include editorial-arrow.liquid %}</a
+        >
+      </p>
+    </article>
+    <article class="flagship">
+      <h3><a href="https://github.com/tunedtensor/TT">TT {% include editorial-arrow.liquid %}</a></h3>
+      <p class="flagship-tagline">Train and evaluate small models on hardware you control.</p>
+      <p>Use a single JSON spec to define a task, prepare examples, train and measure the result against a baseline.</p>
+      <div class="project-proof">
+        <h4>Published experiment: local email triage</h4>
+        <p>
+          A 2B model’s quantised weights fit in a 1.41 GB file. On DGX Spark, median decode speed was 116.96 tokens/s across three short synthetic runs
+          at a 4,096-token context setting. This is not a measure of accuracy or end-to-end latency.
+          <a href="https://huggingface.co/tunedtensor/email-triage-v1-gguf">Model card and measurements</a>.
+        </p>
+      </div>
+      <p class="work-links">
+        <a href="https://github.com/tunedtensor/TT">GitHub {% include editorial-arrow.liquid %}</a
+        ><a href="https://tunedtensor.com/docs/decision-models">Quick start {% include editorial-arrow.liquid %}</a
+        ><a href="https://notesfromzero.substack.com/p/dont-drive-a-ferrari-to-buy-milk">Case study {% include editorial-arrow.liquid %}</a
+        ><a href="https://huggingface.co/datasets/tunedtensor/email-triage-v1">Dataset {% include editorial-arrow.liquid %}</a
+        ><a href="https://pypi.org/project/email-triage/">Email triage CLI {% include editorial-arrow.liquid %}</a
+        ><a href="https://github.com/tunedtensor/TT/blob/main/CONTRIBUTING.md">Contribute {% include editorial-arrow.liquid %}</a
+        ><a href="https://github.com/tunedtensor/TT/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22"
+          >Good first issues {% include editorial-arrow.liquid %}</a
+        >
+      </p>
+    </article>
+  </div>
 </section>
 
 <section class="page-section" aria-labelledby="other-projects">
   <div class="section-heading"><h2 id="other-projects">Other projects</h2></div>
   <div class="work-list">
     <article class="work-item">
-      <span class="row-index" aria-hidden="true">01</span>
       <div>
-        <h3>Tuned Tensor</h3>
-        <p>
-          Fine-tune small open models from one spec file, then train, evaluate and serve them on your own GPU. A 2B email triage model went from 61.5%
-          to 89.0%.
-        </p>
+        <h3>Hedge Layer</h3>
+        <p>A research assistant for traders who work alone. It gathers data, runs checks and keeps a journal without placing trades.</p>
         <p class="work-links">
-          <a href="https://tunedtensor.com" target="_blank" rel="noreferrer">Website {% include editorial-arrow.liquid %}</a
-          ><a href="https://github.com/tunedtensor/tuned-tensor-cli" target="_blank" rel="noreferrer">GitHub {% include editorial-arrow.liquid %}</a
-          ><a href="https://notesfromzero.substack.com/p/dont-drive-a-ferrari-to-buy-milk" target="_blank" rel="noreferrer"
-            >Case study {% include editorial-arrow.liquid %}</a
-          ><a href="https://huggingface.co/datasets/tunedtensor/email-triage-v1" target="_blank" rel="noreferrer"
-            >Dataset {% include editorial-arrow.liquid %}</a
-          ><a href="https://huggingface.co/tunedtensor/email-triage-v1-gguf" target="_blank" rel="noreferrer"
-            >Model {% include editorial-arrow.liquid %}</a
-          ><a href="https://pypi.org/project/email-triage/" target="_blank" rel="noreferrer">Email triage CLI {% include editorial-arrow.liquid %}</a>
+          <a href="https://hedgelayer.ai" target="_blank" rel="noreferrer">Website {% include editorial-arrow.liquid %}</a
+          ><a href="https://hedgelayer.ai/docs" target="_blank" rel="noreferrer">Docs {% include editorial-arrow.liquid %}</a>
         </p>
       </div>
-      <span class="project-category">Fine-tuning</span>
+      <span class="project-category">Market research</span>
     </article>
     <article class="work-item">
-      <span class="row-index" aria-hidden="true">02</span>
+      <div>
+        <h3>Tidal</h3>
+        <p>A small ocean game. Take a shrimp boat out to watch humpbacks or race back to South Quay in Storm Run.</p>
+        <p class="work-links">
+          <a href="https://notesfromzero.itch.io/tidal" target="_blank" rel="noreferrer">Play free {% include editorial-arrow.liquid %}</a
+          ><a href="https://github.com/weijianzhg/tidal" target="_blank" rel="noreferrer">GitHub {% include editorial-arrow.liquid %}</a>
+        </p>
+      </div>
+      <span class="project-category">Game</span>
+    </article>
+    <article class="work-item">
       <div>
         <h3>Deeper Level</h3>
         <p>Play chess and Fortune against ChatGPT, Claude, Gemini or Grok, with each model’s reasoning shown as you play.</p>
@@ -55,7 +97,6 @@ description: Hedge Layer, a research desk for traders who work alone, and other 
       <span class="project-category">Games</span>
     </article>
     <article class="work-item">
-      <span class="row-index" aria-hidden="true">03</span>
       <div>
         <h3>Autoresearch Classifier</h3>
         <p>An AI agent iterates on scikit-learn classifiers that detect prompt injection, keeping only the changes that improve them.</p>
@@ -70,7 +111,6 @@ description: Hedge Layer, a research desk for traders who work alone, and other 
       <span class="project-category">Evaluation</span>
     </article>
     <article class="work-item">
-      <span class="row-index" aria-hidden="true">04</span>
       <div>
         <h3>Bedrock Agent Blueprint</h3>
         <p>A template for running Strands agents on Amazon Bedrock AgentCore, provisioned with Terraform.</p>
@@ -85,7 +125,6 @@ description: Hedge Layer, a research desk for traders who work alone, and other 
       <span class="project-category">Agent infrastructure</span>
     </article>
     <article class="work-item">
-      <span class="row-index" aria-hidden="true">05</span>
       <div>
         <h3>Mental Model Graph</h3>
         <p>An interactive map of how mental models from economics, psychology, mathematics and logic connect.</p>
@@ -99,7 +138,6 @@ description: Hedge Layer, a research desk for traders who work alone, and other 
       <span class="project-category">Visualisation</span>
     </article>
     <article class="work-item">
-      <span class="row-index" aria-hidden="true">06</span>
       <div>
         <h3>Still Here</h3>
         <p>A memento mori app. Count the days you’ve lived, then write about today.</p>
