@@ -92,7 +92,12 @@ def main():
     assert len(page.latest) == LATEST_COUNT and len(set(page.latest)) == LATEST_COUNT
     assert not set(page.latest) & FEATURED, "Latest writing must not repeat the highlights"
     text = " ".join(page.text)
-    assert "I build AI for finance" in text and "Hedge Layer" in text
+    assert "I build AI for financial services" in text and "Hedge Layer" in text
+    assert "EdgeForager" in text and "TT" in text, "Mention the open-source projects"
+    assert {
+        "https://github.com/weijianzhg/edgeforager",
+        "https://github.com/tunedtensor/TT",
+    } <= set(page.links), "Keep the open-source project links"
     assert FOLLOW <= set(page.links), "Keep the subscribe link and every place to follow"
     assert len(page.images) == 1, "The homepage shows one project"
     for image in page.images:
