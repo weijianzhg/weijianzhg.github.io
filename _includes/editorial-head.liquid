@@ -1,5 +1,7 @@
 {%- if page.url == '/' -%}
   {%- assign page_title = 'Weijian Zhang | AI for financial services' -%}
+{%- elsif page.seo_title -%}
+  {%- assign page_title = page.seo_title -%}
 {%- else -%}
   {%- assign page_title = page.title | append: ' | Weijian Zhang' -%}
 {%- endif -%}
@@ -9,6 +11,7 @@
 <meta name="theme-color" content="#0b0d10">
 <meta name="color-scheme" content="dark">
 <title>{{ page_title | escape }}</title>
+<meta name="author" content="Weijian Zhang">
 <meta name="description" content="{{ page_description | escape }}">
 <link rel="canonical" href="{{ page.url | absolute_url }}">
 <meta property="og:type" content="website">
@@ -22,6 +25,13 @@
 <meta property="og:image:alt" content="Weijian Zhang. I build AI for finance and write about what I learn.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:creator" content="@Weijian">
+<meta name="twitter:title" content="{{ page_title | escape }}">
+<meta name="twitter:description" content="{{ page_description | escape }}">
+<meta name="twitter:image" content="{{ '/assets/editorial/og.png' | absolute_url }}">
+<meta name="twitter:image:alt" content="Weijian Zhang. I build AI for finance and write about what I learn.">
+{% if page.url == '/' or page.url == '/about/' %}
+  {% include editorial-profile-data.liquid %}
+{% endif %}
 {%- if site.google_site_verification %}
   <meta name="google-site-verification" content="{{ site.google_site_verification }}">
 {%- endif %}
