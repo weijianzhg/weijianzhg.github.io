@@ -2,18 +2,19 @@
 
 Source for [weijian.ai](https://weijian.ai), my personal website: writing about AI, and building it for finance.
 
-The homepage and archive use static HTML and CSS with local fonts. Individual essays can run their own JavaScript. The homepage leads with writing and places to follow, and features one project, Hedge Layer. Jekyll builds the site, including the writing archive and work page.
+The homepage and archive use static HTML and CSS with local fonts. Individual essays can run their own JavaScript. The homepage leads with writing and places to follow. Jekyll builds the site, including the writing archive, flagship open-source projects and professional profile.
 
 ## Editing
 
 - `_pages/about.html`: homepage copy and section order.
 - `_data/start_here.yml`: the highlighted essays on the homepage and writing page. Keep three entries.
 - `_data/channels.yml`: the Substack, X and LinkedIn cards under “Where I write”.
-- `_data/projects.yml`: the main project (Hedge Layer) shown on the homepage and at the top of the work page.
+- `_data/projects.yml`: legacy project screenshot data.
 - `assets/editorial/work/`: project screenshots as 16:10 WebP, at 800px and 1600px wide (`<name>-800.webp`, `<name>-1600.webp`).
-- `_pages/building.html` and `_pages/writing.html`: work page (main project, then other projects) and writing archive.
+- `_pages/building.html` and `_pages/writing.html`: work page (flagship open-source projects, then other projects) and writing archive.
+- `_pages/profile.html`: professional About page at `/about/`.
 - `_layouts/editorial.liquid` and `_includes/editorial-*.liquid`: shared page shell, header, footer and post rows.
-- `assets/editorial/`: styles, icons and fonts for every page. `og.png` (1200×630) is the preview image for shared links and repeats the homepage headline.
+- `assets/editorial/`: styles, icons and fonts for every page. `og.png` (1200×630) is the preview image for shared links and is used by the social-sharing metadata.
 - `lattice-graph.html`: interactive mental model graph.
 - `_config.yml`: site settings and external writing sources.
 
