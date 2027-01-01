@@ -92,7 +92,7 @@ def main():
     assert set(page.featured) == FEATURED and len(page.featured) == len(FEATURED), "Keep the highlighted essays"
     assert len(page.latest) == LATEST_COUNT and len(set(page.latest)) == LATEST_COUNT
     assert not set(page.latest) & FEATURED, "Latest writing must not repeat the highlights"
-    text = " ".join(page.text)
+    text = " ".join(" ".join(page.text).split())
     assert "I build AI for financial services" in text
     assert "EdgeForager" in text and "TT" in text, "Mention the open-source projects"
     assert {
